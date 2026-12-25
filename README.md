@@ -28,13 +28,15 @@ python main.py
 
 如果剪切板为空会有提示：
 
-![img.png](images/img.png)
+![img.png](images%2Fimg.png)
 
 如果复制成功就会这样
 
-![img_1.png](images/img_1.png)
+![img_1.png](images%2Fimg_1.png)
 
 然后把光标点到你想要的位置，他就会把内容“粘贴出来”。
+
+注意：使用的时候输入法状态一定要是英文模式！！!
 
 当然如果觉得“粘贴”速度太慢的话，修改 sleep() 函数等待的时间就行，我这个时间只是为了避免潜在的风控问题。
 

@@ -6,7 +6,7 @@ import random
 text = pyperclip.paste()
 
 if not text:
-    print("剪贴板为空！请先复制你要粘贴的多行代码。")
+    print("剪贴板为空！请先复制你要粘贴的文本。")
     exit()
 
 print(f"已读取剪贴板内容（{len(text)} 个字符）")
