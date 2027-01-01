@@ -10,12 +10,22 @@
 
 ## 使用教程
 
-先安装第三方依赖库
+先将项目克隆过来：
 
 ```
-pip install pyperclip
+git clone https://github.com/riraki/StrongPaster.git
+```
 
-pip install pynput
+进入项目目录：
+
+```
+cd StrongPaster
+```
+
+安装第三方依赖库：
+
+```
+pip install -r requirements.txt
 ```
 
 执行脚本
