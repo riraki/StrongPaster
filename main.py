@@ -1,34 +1,46 @@
-import time
-import pyperclip
-from pynput.keyboard import Controller, Key
 import random
+import threading
+import time
 
-text = pyperclip.paste()
-
-if not text:
-    print("剪贴板为空！请先复制你要粘贴的文本。")
-    exit()
-
-print(f"已读取剪贴板内容（{len(text)} 个字符）")
-print("请在 5 秒内切换到文本编辑区，并把光标放到要粘贴的位置...")
-
-for i in range(5, 0, -1):
-    print(f"{i}...")
-    time.sleep(1)
-
-print("开始模拟...")
+import pyperclip
+from pynput.keyboard import Controller, Key, Listener
 
 keyboard = Controller()
+typing_lock = threading.Lock()
 
-for char in text:
-    if char == '\n':
-        keyboard.press(Key.enter)
-        keyboard.release(Key.enter)
-        time.sleep(0.005)
-    elif char == '\t':
-        keyboard.press(Key.tab)
-        keyboard.release(Key.tab)
-        time.sleep(0.01)
-    else:
-        keyboard.type(char)
-        time.sleep(random.uniform(0.008, 0.005))
+
+def type_clipboard():
+    if not typing_lock.acquire(blocking=False):
+        return
+
+    try:
+        text = pyperclip.paste()
+        if not text:
+            return
+
+        text = text.replace("\r\n", "\n").replace("\r", "\n")
+
+        for char in text:
+            if char == "\n":
+                keyboard.press(Key.enter)
+                keyboard.release(Key.enter)
+                time.sleep(0.005)
+            elif char == "\t":
+                keyboard.press(Key.tab)
+                keyboard.release(Key.tab)
+                time.sleep(0.01)
+            else:
+                keyboard.type(char)
+                time.sleep(random.uniform(0.005, 0.008))
+    finally:
+        typing_lock.release()
+
+
+def on_release(key):
+    if key == Key.f8:
+        threading.Thread(target=type_clipboard, daemon=True).start()
+
+
+if __name__ == "__main__":
+    with Listener(on_release=on_release) as listener:
+        listener.join()
